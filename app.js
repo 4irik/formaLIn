@@ -97,18 +97,31 @@
       const isOrdered = /\d+\./.test(marker);
 
       // adjust stack to current indent
-      while (stack.length > indent) stack.pop();
-      while (stack.length < indent) stack.push({ indent: stack.length, type: isOrdered ? 'ol' : 'ul', index: 0 });
-      if (stack.length && stack[stack.length-1].type === 'ol' && !isOrdered){
-        // switch type at same level
-        stack[stack.length-1] = { indent: indent, type: 'ul', index: 0 };
-      } else if (stack.length && stack[stack.length-1].type === 'ul' && isOrdered){
-        stack[stack.length-1] = { indent: indent, type: 'ol', index: 0 };
+      while (stack.length > indent + 1) stack.pop();
+      
+      // Ensure we have an element at the current indent level
+      if (stack.length === indent) {
+        // No element at this level, create one
+        stack.push({ indent: indent, type: isOrdered ? 'ol' : 'ul', index: 0 });
+      } else if (stack.length === indent + 1) {
+        // We have an element at this level, check if type matches
+        const current = stack[indent];
+        if (current.type === 'ol' && !isOrdered){
+          // switch type at same level
+          stack[indent] = { indent: indent, type: 'ul', index: 0 };
+        } else if (current.type === 'ul' && isOrdered){
+          stack[indent] = { indent: indent, type: 'ol', index: 0 };
+        }
+        // If same type, keep the existing element (don't reset index)
       }
 
-      const depth = stack.length; // 0-based levels → depth for bullets
-      const top = stack[stack.length-1] || { type: isOrdered ? 'ol' : 'ul', index: 0 };
-      if (top.type === 'ol') top.index += 1;
+      const depth = stack.length;
+      const top = stack[indent];
+
+      // Increment index for ordered lists
+      if (top.type === 'ol') {
+        top.index += 1;
+      }
 
       const prefix = top.type === 'ol' ? `${top.index}. ` : `${bulletForDepth(depth)} `;
       const leading = repeatChar(' ', depth*2);
