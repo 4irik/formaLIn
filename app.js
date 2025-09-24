@@ -110,7 +110,7 @@
       const top = stack[stack.length-1] || { type: isOrdered ? 'ol' : 'ul', index: 0 };
       if (top.type === 'ol') top.index += 1;
 
-      const prefix = top.type === 'ol' ? `${top.index}. ` : `${bulletForDepth(depth-1)} `;
+      const prefix = top.type === 'ol' ? `${top.index}. ` : `${bulletForDepth(depth)} `;
       const leading = repeatChar(' ', depth*2);
       out.push(leading + prefix + content);
     }
