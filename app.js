@@ -28,7 +28,7 @@
     for (const ch of text){
       // Skip newline within segments (should not occur, but safe)
       if (ch === '\n') { out += ch; continue; }
-      out += ch + mark;
+      out += mark + ch;
     }
     return out;
   }
