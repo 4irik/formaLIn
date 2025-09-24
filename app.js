@@ -115,7 +115,7 @@
         // If same type, keep the existing element (don't reset index)
       }
 
-      const depth = stack.length;
+      const depth = stack.length-1;
       const top = stack[indent];
 
       // Increment index for ordered lists
