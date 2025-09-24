@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liformatter — Markdown → UTF текст</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Liformatter</h1>
+    <p class="subtitle">Преобразование Markdown в текст с UTF-символами (для LinkedIn)</p>
+  </header>
+
+  <main class="container">
+    <section class="pane">
+      <label for="input" class="label">Входной Markdown</label>
+      <textarea id="input" class="textarea" placeholder="Введите Markdown..."></textarea>
+      <div class="tips">
+        <details>
+          <summary>Поддерживаемая разметка</summary>
+          <ul>
+            <li><b>Жирный</b>: <code>**текст**</code> или <code>__текст__</code></li>
+            <li><i>Курсив</i>: <code>*текст*</code> или <code>_текст_</code></li>
+            <li><u>Подчёркнутый</u>: <code>++текст++</code></li>
+            <li><s>Зачёркнутый</s>: <code>~~текст~~</code></li>
+            <li>Списки: <code>-</code>, <code>*</code>, <code>+</code> или <code>1.</code> и вложенность через пробелы</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="pane">
+      <label for="output" class="label">Результат (UTF-текст)</label>
+      <textarea id="output" class="textarea" readonly placeholder="Здесь появится результат..."></textarea>
+      <div class="actions">
+        <button id="copyBtn" class="btn" type="button">Скопировать</button>
+        <span id="copyStatus" class="copy-status" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="doc-link" href="./docs/text_requirements.md" target="_blank" rel="noopener noreferrer">Требования</a>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script>
+    // Пример демо-текста
+    const demo = [
+      '# Заголовок (не форматируется специально)',
+      '',
+      'Обычный текст, **жирный текст**, *курсив*, ++подчёркнутый++, и ~~зачёркнутый~~.',
+      '',
+      '- Пункт 1',
+      '  - Подпункт 1.1',
+      '    - Подподпункт 1.1.1',
+      '- Пункт 2',
+      '',
+      '1. Первый',
+      '   1. Первый.1',
+      '2. Второй',
+    ].join('\n');
+    const $in = document.getElementById('input');
+    if ($in && !$in.value) {
+      $in.value = demo;
+      // Инициализировать первый рендер
+      window.dispatchEvent(new Event('load'));
+    }
+  </script>
+</body>
+<!--
+  Реализация следует требованиям из docs/text_requirements.md:
+  - Жирный, курсив, подчёркнутый, зачёркнутый → UTF-символы/комбинирующие знаки
+  - Нумерованные/маркированные списки и вложенность → символы •, ◦, ▪ и т.п.
+  - Вывод в виде простого текста, пригодного для вставки в LinkedIn
+-->
+</html>
+
+
